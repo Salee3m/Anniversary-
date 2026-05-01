@@ -1,0 +1,20 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "5NBPfSjPjyiOSV05ELnKO"
+uri = "file://artifacts/anniversary/public/hero.png"
+type = "image"
+title = "golden hour soft bed"
+
+[[generated]]
+id = "6NtCmvlT4pP-K70OfjvJ8"
+uri = "file://artifacts/anniversary/public/flowers.png"
+type = "image"
+title = "pressed flowers and letter"
+
+[[generated]]
+id = "QqjRlgVEGpcBPgAkZa3b0"
+uri = "file://artifacts/anniversary/public/candles.png"
+type = "image"
+title = "candles and wine"
