@@ -1,226 +1,321 @@
-import { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion } from "framer-motion";
 import { Countdown } from "@/components/Countdown";
 import { FadeIn } from "@/components/FadeIn";
 
+function getJuneNineteenth2025Start() {
+  return new Date(2025, 5, 19, 0, 0, 0, 0);
+}
+
+const memories = [
+  {
+    src: "/first-feeling.mp4",
+    title: "The first feeling",
+    caption: "That soft, unforgettable moment when everything started to mean more.",
+    mediaType: "video",
+  },
+  {
+    src: "/little-signs-of-love.jpg",
+    title: "Little signs of love",
+    caption: "All the small details that made the story feel alive.",
+  },
+  {
+    src: "/warm-nights.jpg",
+    title: "Warm nights",
+    caption: "The kind of evening that feels like home even before it ends.",
+  },
+  {
+    src: "/memory-keep.jpg",
+    title: "A memory to keep",
+    caption: "A beautiful place to hold the moments that matter most.",
+  },
+];
+
+const chatMoments = [
+  {
+    date: "02 Sep 2025",
+    time: "06:25",
+    sender: "Maryama",
+    title: "You’re my first in everything",
+    message: "Baby I have never felt something like this before and it feels like you’re my first in everything 🥹",
+    note: "Exact words from the chat export.",
+  },
+  {
+    date: "02 Sep 2025",
+    time: "06:25",
+    sender: "Maryama",
+    title: "My first kiss, my first hug",
+    message: "You’re my first kiss, my first hug 🫂 baby you’re my first in everything cox I feel safe when I’m with you 🫠🥹❤️",
+    note: "Exact words from the chat export.",
+  },
+  {
+    date: "05 Dec 2025",
+    time: "04:54",
+    sender: "Sirleeem",
+    title: "I can’t wait to marry you",
+    message: "I can’t wait to marry you.🥹",
+    note: "Exact words from the chat export.",
+  },
+  {
+    date: "02 Sep 2025",
+    time: "06:25",
+    sender: "Maryama",
+    title: "You make me feel enough",
+    message: "you're the first person who makes me feel like i'm enough and the first one to show me what i love you actually means.",
+    note: "Exact words from the chat export.",
+  },
+  {
+    date: "02 Sep 2025",
+    time: "06:40",
+    sender: "Maryama",
+    title: "Thank you for everything",
+    message: "I think one of my favorite feelings is laughing with you and realizing halfway through how much I enjoy you and your existence 🤍❤️‍🔥❤️thank you baby",
+    note: "Exact words from the chat export.",
+  },
+  {
+    date: "02 Sep 2025",
+    time: "06:40",
+    sender: "Maryama",
+    title: "Out of words",
+    message: "Baby I’m out of words Just know that I love you more than words can express 🥹🫂",
+    note: "Exact words from the chat export.",
+  },
+];
+
+const timeline = [
+  {
+    label: "The Beginning",
+    quote: "19th June — The day we both agreed to officially start dating.",
+    meta: "Salim & Maryam · 19 June 2025",
+  },
+  {
+    label: "The Realization",
+    quote: "I can still remember telling you I 80% Love you...",
+    meta: "Salim · 02 Aug 2025, 21:34:22",
+  },
+  {
+    label: "The Commitment",
+    quote: "Promise I will always be with you Isah.",
+    meta: "Maryama · 17 Aug 2025, 22:19:56",
+  },
+  {
+    label: "The Future",
+    quote: "All my life long dreams have been readjusted to include you in them.",
+    meta: "Salim · 02 Apr 2026, 18:16:40",
+  },
+];
+
+const reasons = [
+  "You’ve shown me the difference between being wanted and being loved... With you, I feel safe, seen, and truly cherished.",
+  "Because Maryama makes ordinary days feel soft and special.",
+  "Because her smile can change the whole mood of a room.",
+  "Because Salim always finds peace in her presence.",
+  "Because the love between them feels calm, real, and deep.",
+  "Because the little things matter just as much as the big moments.",
+  "Because every shared memory already feels like a treasure.",
+];
+
+const promises = [
+  "More slow mornings together.",
+  "More photos, more laughter, more stories.",
+  "More places to go and more dreams to build.",
+  "More ways to choose each other every day.",
+];
+
 function App() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start start", "end end"],
-  });
-
-  const heroOpacity = useTransform(scrollYProgress, [0, 0.05], [1, 0]);
-  const heroY = useTransform(scrollYProgress, [0, 0.1], [0, 100]);
-
-  // May 1, 2025
-  const startDate = new Date(2025, 4, 1); 
-  const targetDate = new Date(2026, 4, 1); // Mocked exact 1 year for context
+  const anniversaryDate = getJuneNineteenth2025Start();
 
   return (
-    <div ref={containerRef} className="min-h-[100dvh] w-full bg-background text-foreground overflow-x-hidden">
-      
-      {/* 1. HERO - THE REVEAL */}
-      <section className="relative h-[100dvh] w-full flex items-center justify-center overflow-hidden">
-        <motion.div 
-          className="absolute inset-0 z-0"
-          style={{ opacity: heroOpacity, y: heroY }}
-        >
-          <div className="absolute inset-0 bg-background/30 z-10" />
-          <img 
-            src="/hero.png" 
-            alt="Soft light on a bed" 
+    <div className="min-h-[100dvh] w-full bg-background text-foreground overflow-x-hidden">
+      <section className="relative min-h-[100dvh] w-full flex items-center justify-center overflow-hidden">
+        <div className="absolute inset-0 z-0">
+          <img
+            src="/hero.png"
+            alt="Soft romantic light"
             className="w-full h-full object-cover object-center"
           />
-        </motion.div>
-        
-        <div className="relative z-20 text-center px-6 mix-blend-multiply">
-          <FadeIn delay={0.5} direction="up">
-            <p className="text-sm tracking-[0.3em] uppercase text-foreground/70 mb-6">Chapter One</p>
-            <h1 className="text-6xl md:text-8xl lg:text-9xl font-serif text-foreground leading-tight">
-              365 Days.
+          <div className="absolute inset-0 bg-background/50" />
+          <div className="absolute inset-0 bg-gradient-to-b from-background/15 via-background/28 to-background/55" />
+        </div>
+
+        <div className="relative z-20 text-center px-6 max-w-4xl mx-auto">
+          <FadeIn delay={0.2} direction="up">
+            <p className="text-xs md:text-sm tracking-[0.35em] uppercase text-foreground/60 mb-6">
+              For Maryama
+            </p>
+            <h1 className="text-5xl md:text-7xl lg:text-8xl font-serif leading-tight text-foreground">
+              Salim & Maryama
             </h1>
-          </FadeIn>
-        </div>
-
-        <motion.div 
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 2, duration: 1 }}
-          className="absolute bottom-12 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2"
-        >
-          <span className="text-xs tracking-widest uppercase text-foreground/50">Scroll softly</span>
-          <div className="w-[1px] h-12 bg-foreground/20 overflow-hidden relative">
-            <motion.div 
-              className="absolute top-0 left-0 w-full h-full bg-foreground"
-              animate={{ y: ["-100%", "100%"] }}
-              transition={{ repeat: Infinity, duration: 2, ease: "linear" }}
-            />
-          </div>
-        </motion.div>
-      </section>
-
-      {/* 2. THE TIME WE'VE SHARED */}
-      <section className="py-32 px-6 md:py-48 max-w-4xl mx-auto text-center">
-        <FadeIn>
-          <h2 className="text-3xl md:text-4xl font-serif mb-8 text-primary">Every single second.</h2>
-          <p className="text-lg md:text-xl text-muted-foreground font-light leading-relaxed max-w-2xl mx-auto">
-            It feels like I blinked and a whole year slipped by. But when I look back, every day has been filled with quiet moments, loud laughs, and the kind of peace I didn't know I was looking for.
-          </p>
-        </FadeIn>
-        
-        <FadeIn delay={0.3}>
-          <Countdown startDate={startDate} targetDate={targetDate} />
-        </FadeIn>
-      </section>
-
-      {/* 3. THE BEGINNING (PARALLAX + FLOWERS) */}
-      <section className="relative py-32 md:py-48 flex items-center justify-center min-h-[80vh]">
-        <div className="absolute inset-0 z-0">
-          <motion.div 
-            className="w-full h-full"
-            initial={{ scale: 1.1 }}
-            whileInView={{ scale: 1 }}
-            transition={{ duration: 1.5 }}
-            viewport={{ once: true }}
-          >
-            <div className="absolute inset-0 bg-background/60 z-10" />
-            <img 
-              src="/flowers.png" 
-              alt="Pressed flowers" 
-              className="w-full h-full object-cover"
-            />
-          </motion.div>
-        </div>
-
-        <div className="relative z-20 max-w-3xl mx-auto px-6 text-center">
-          <FadeIn>
-            <p className="text-sm tracking-[0.2em] uppercase text-primary mb-6">How it started</p>
-            <h3 className="text-4xl md:text-5xl font-serif mb-8 leading-tight">
-              A spark in the quiet.
-            </h3>
-            <div className="space-y-6 text-lg md:text-xl text-foreground/80 font-light leading-relaxed">
-              <p>
-                I remember exactly what you were wearing. I remember the way the light caught your face, and the specific rhythm of your laugh. 
-              </p>
-              <p>
-                I didn't know then that you were about to change the entire landscape of my life. I just knew I didn't want the evening to end.
-              </p>
-            </div>
-          </FadeIn>
-        </div>
-      </section>
-
-      {/* 4. THE LITTLE THINGS */}
-      <section className="py-32 md:py-48 px-6 bg-card">
-        <div className="max-w-5xl mx-auto">
-          <FadeIn className="text-center mb-24">
-            <h3 className="text-3xl md:text-5xl font-serif text-primary mb-6">It's in the details.</h3>
-            <p className="text-muted-foreground max-w-2xl mx-auto">Not just the grand gestures, but the invisible threads that tie us together.</p>
+            <p className="mt-6 text-base md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+              From June 19, 2025 — a place for memories, pictures, and all the little things that made the year unforgettable.
+            </p>
           </FadeIn>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-16 md:gap-24">
-            <FadeIn delay={0.1} direction="up" className="space-y-4">
-              <div className="w-12 h-[1px] bg-primary mb-6" />
-              <h4 className="text-xl font-serif">Sunday Mornings</h4>
-              <p className="text-muted-foreground font-light leading-relaxed">
-                The way the house feels when we're doing absolutely nothing. Two cups of coffee, the sun pouring in, and the beautiful silence of just being near you.
-              </p>
-            </FadeIn>
+          <FadeIn delay={0.45}>
+            <Countdown startDate={anniversaryDate} />
+          </FadeIn>
 
-            <FadeIn delay={0.3} direction="up" className="space-y-4">
-              <div className="w-12 h-[1px] bg-primary mb-6" />
-              <h4 className="text-xl font-serif">The Way You Look At Me</h4>
-              <p className="text-muted-foreground font-light leading-relaxed">
-                That specific glance from across a crowded room that says everything. It anchors me. It feels like coming home.
-              </p>
-            </FadeIn>
-
-            <FadeIn delay={0.2} direction="up" className="space-y-4">
-              <div className="w-12 h-[1px] bg-primary mb-6" />
-              <h4 className="text-xl font-serif">Midnight Kitchen Dances</h4>
-              <p className="text-muted-foreground font-light leading-relaxed">
-                Swaying to a slow song while the rest of the world sleeps. Those are the moments I fold up and keep in my pocket.
-              </p>
-            </FadeIn>
-
-            <FadeIn delay={0.4} direction="up" className="space-y-4">
-              <div className="w-12 h-[1px] bg-primary mb-6" />
-              <h4 className="text-xl font-serif">Your Resilience</h4>
-              <p className="text-muted-foreground font-light leading-relaxed">
-                Watching you navigate the world with such grace and fire. I am constantly in awe of the person you are.
-              </p>
-            </FadeIn>
-          </div>
-        </div>
-      </section>
-
-      {/* 5. THE FEELING (CANDLES) */}
-      <section className="relative py-32 md:py-48 flex items-center justify-center min-h-[90vh]">
-        <div className="absolute inset-0 z-0 bg-black">
-          <motion.div 
-            className="w-full h-full opacity-60 mix-blend-luminosity"
+          <motion.div
             initial={{ opacity: 0 }}
-            whileInView={{ opacity: 0.6 }}
-            transition={{ duration: 2 }}
-            viewport={{ once: true }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 1.8, duration: 1 }}
+            className="mt-8 flex flex-col items-center gap-2 text-foreground/50"
           >
-            <img 
-              src="/candles.png" 
-              alt="Candles and wine" 
-              className="w-full h-full object-cover"
-            />
+            <span className="text-[10px] md:text-xs tracking-[0.3em] uppercase">Scroll gently</span>
+            <div className="w-px h-12 bg-foreground/20 relative overflow-hidden">
+              <motion.div
+                className="absolute top-0 left-0 w-full h-full bg-foreground/70"
+                animate={{ y: ["-100%", "100%"] }}
+                transition={{ repeat: Infinity, duration: 2, ease: "linear" }}
+              />
+            </div>
           </motion.div>
-          <div className="absolute inset-0 bg-gradient-to-t from-[#14100e] via-transparent to-transparent z-10" />
         </div>
+      </section>
 
-        <div className="relative z-20 max-w-2xl mx-auto px-6 text-center text-[#f2ebe5]">
+      <section className="py-24 md:py-40 px-6">
+        <div className="max-w-4xl mx-auto text-center">
           <FadeIn>
-            <h3 className="text-4xl md:text-6xl font-serif mb-12 italic leading-tight text-white/90">
-              "You are the finest, loveliest, tenderest, and most beautiful person I have ever known..."
-            </h3>
-            <p className="text-lg md:text-xl font-light text-white/70 tracking-wide">
-              — F. Scott Fitzgerald
+            <p className="text-xs tracking-[0.3em] uppercase text-primary mb-4">A note from Salim</p>
+            <h2 className="text-3xl md:text-5xl font-serif mb-8 leading-tight">
+              To Maryama, with every part of my heart.
+            </h2>
+            <p className="text-lg md:text-xl text-muted-foreground font-light leading-relaxed max-w-3xl mx-auto">
+              This is for the quiet moments, the loud laughter, the shared silences, and the feeling that life became softer and more beautiful once you were in it.
             </p>
           </FadeIn>
         </div>
       </section>
 
-      {/* 6. THE FUTURE */}
-      <section className="py-32 px-6 bg-[#14100e] text-[#f2ebe5]">
-        <div className="max-w-3xl mx-auto text-center">
+      <section className="py-24 md:py-40 px-6 bg-card">
+        <div className="max-w-6xl mx-auto">
+          <FadeIn className="text-center mb-16 md:mb-20">
+            <p className="text-xs tracking-[0.3em] uppercase text-primary mb-4">Photos and memories</p>
+            <h2 className="text-3xl md:text-5xl font-serif">Moments I want to keep forever</h2>
+          </FadeIn>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8">
+            {memories.map((memory, index) => (
+              <FadeIn key={memory.title} delay={index * 0.12} direction="up">
+                <div className="group h-full overflow-hidden rounded-2xl border border-border bg-background shadow-sm">
+                  <div className="aspect-[4/5] overflow-hidden">
+                    {memory.mediaType === "video" ? (
+                      <video
+                        src={memory.src}
+                        autoPlay
+                        muted
+                        loop
+                        playsInline
+                        preload="metadata"
+                        aria-label={memory.title}
+                        className="w-full h-full object-contain bg-black/5 p-2 transition-transform duration-700 group-hover:scale-105"
+                      />
+                    ) : (
+                      <img
+                        src={memory.src}
+                        alt={memory.title}
+                        className="w-full h-full object-contain bg-black/5 p-2 transition-transform duration-700 group-hover:scale-105"
+                      />
+                    )}
+                  </div>
+                  <div className="p-6 space-y-3">
+                    <h3 className="text-xl font-serif text-primary">{memory.title}</h3>
+                    <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
+                      {memory.caption}
+                    </p>
+                  </div>
+                </div>
+              </FadeIn>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-24 md:py-40 px-6">
+        <div className="max-w-6xl mx-auto">
+          <FadeIn className="text-center mb-16 md:mb-20">
+            <p className="text-xs tracking-[0.3em] uppercase text-primary mb-4">From our WhatsApp chat</p>
+            <h2 className="text-3xl md:text-5xl font-serif">Moments I want to remember</h2>
+            <p className="mt-4 text-sm md:text-base text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+              A few exact lines from our chat that mark the beginning, the realization, the commitment, and the future.
+            </p>
+          </FadeIn>
+
+          <div className="relative">
+            <div className="absolute left-5 md:left-1/2 top-0 bottom-0 w-px bg-border md:-translate-x-px" />
+            <div className="space-y-8 md:space-y-10">
+              {timeline.map((item, index) => (
+                <FadeIn key={item.label} delay={index * 0.1} direction="up">
+                  <div className={`relative flex items-start gap-6 md:gap-10 ${index % 2 === 0 ? "md:pr-[6rem]" : "md:pl-[6rem] md:flex-row-reverse"}`}>
+                    <div className="relative z-10 mt-2 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-border bg-background shadow-sm">
+                      <div className="h-3 w-3 rounded-full bg-primary" />
+                    </div>
+
+                    <div className="flex-1 rounded-3xl border border-border bg-card p-6 md:p-8 shadow-sm">
+                      <div className="flex flex-wrap items-center gap-3 mb-4">
+                        <span className="text-xs tracking-[0.28em] uppercase text-primary">{item.label}</span>
+                        <span className="text-xs text-muted-foreground">{item.meta}</span>
+                      </div>
+                      <p className="text-xl md:text-2xl font-serif leading-relaxed text-foreground/90">
+                        “{item.quote}”
+                      </p>
+                    </div>
+                  </div>
+                </FadeIn>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-24 md:py-40 px-6">
+        <div className="max-w-6xl mx-auto">
+          <FadeIn className="text-center mb-16 md:mb-20">
+            <p className="text-xs tracking-[0.3em] uppercase text-primary mb-4">Why this matters</p>
+            <h2 className="text-3xl md:text-5xl font-serif">A few reasons I always choose you</h2>
+          </FadeIn>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+            {reasons.map((reason, index) => (
+              <FadeIn key={reason} delay={index * 0.08} direction="up">
+                <div className="h-full rounded-2xl border border-border bg-card p-6 md:p-8">
+                  <div className="w-12 h-px bg-primary mb-5" />
+                  <p className="text-base md:text-lg text-foreground/85 leading-relaxed">{reason}</p>
+                </div>
+              </FadeIn>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-24 md:py-40 px-6 bg-[#14100e] text-[#f2ebe5]">
+        <div className="max-w-4xl mx-auto text-center">
           <FadeIn>
-            <div className="w-px h-24 bg-white/20 mx-auto mb-16" />
-            <h3 className="text-3xl md:text-4xl font-serif mb-8 text-white/90">To all the tomorrows.</h3>
-            <div className="space-y-6 text-lg text-white/70 font-light leading-relaxed">
-              <p>
-                One year is a milestone, but to me, it just feels like the prologue. 
-              </p>
-              <p>
-                I am so deeply excited for everything that comes next. For the trips we haven't taken, the apartments we haven't lived in, and the versions of ourselves we haven't met yet. 
-              </p>
-              <p>
-                As long as my hand is in yours, I know I'm walking in the right direction.
-              </p>
+            <p className="text-xs tracking-[0.3em] uppercase text-[#f2ebe5]/60 mb-4">Next chapter</p>
+            <h2 className="text-3xl md:text-5xl font-serif mb-8">What I want for us next</h2>
+            <div className="space-y-4 text-lg md:text-xl text-[#f2ebe5]/75 font-light leading-relaxed">
+              {promises.map((promise) => (
+                <p key={promise}>{promise}</p>
+              ))}
             </div>
           </FadeIn>
         </div>
       </section>
 
-      {/* 7. CLOSING */}
-      <section className="py-48 px-6 bg-background flex flex-col items-center justify-center text-center">
+      <section className="py-24 md:py-40 px-6 flex flex-col items-center justify-center text-center">
         <FadeIn delay={0.2}>
-          <p className="text-xl md:text-2xl font-serif text-foreground/80 mb-12">
-            Happy Anniversary, my love.
+          <p className="text-2xl md:text-3xl font-serif text-foreground/90 mb-10">
+            Happy Anniversary, Maryama.
           </p>
-          
-          <div className="mt-12 flex flex-col items-center">
-            <span className="text-sm tracking-[0.2em] uppercase text-muted-foreground mb-4">Always,</span>
-            <span className="font-serif italic text-3xl text-primary">Your Name</span>
+          <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+            From Salim, with love — today, on June 19, and for every beautiful day that comes after.
+          </p>
+
+          <div className="mt-14 flex flex-col items-center">
+            <span className="text-xs tracking-[0.3em] uppercase text-muted-foreground mb-4">Always yours,</span>
+            <span className="font-serif italic text-3xl text-primary">Salim</span>
           </div>
         </FadeIn>
       </section>
-
     </div>
   );
 }
